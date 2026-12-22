@@ -1,6 +1,6 @@
 import styles from './Ecosystem.module.css'
 
-/* The seven distributions that actually exist and are released together on one
+/* The distributions that actually exist and are released together on one
    version. The list previously advertised agentship-memory, -guardrails and
    -mcp, none of which are published, and gave the CLI commands `deploy`,
    `studio` and `eval`, none of which exist. */
@@ -11,6 +11,7 @@ const PROJECTS = [
   { name: 'agentship-service', tag: 'The FastAPI app behind /v1 — REST, SSE, WebSocket, auth, Studio', href: 'https://pypi.org/project/agentship-service/' },
   { name: 'agentship-observability', tag: 'The OpenTelemetry pipeline and its exporters', href: 'https://pypi.org/project/agentship-observability/' },
   { name: 'agentship-cli', tag: 'init / new-agent / run / serve / doctor / verify / db upgrade', href: 'https://pypi.org/project/agentship-cli/' },
+  { name: 'agentship-memory', tag: 'Short- and long-term memory, with postgres and mem0 stores — first published with the next release', href: 'https://github.com/Agent-Ship/agent-ship/tree/main/packages/agentship-memory' },
   { name: 'agentship-voice', tag: 'The same agent over a live audio stream (Pipecat or LiveKit)', href: 'https://pypi.org/project/agentship-voice/' },
 ]
 

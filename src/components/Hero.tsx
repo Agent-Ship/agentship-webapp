@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react'
 import { Logo } from './Logo'
 import styles from './Hero.module.css'
 
-/* Every line here has to be true of the tree today. Nothing from the kit's
-   "not built yet" list — long-term memory, guardrails/PII, sandboxing, evals,
-   and the ADK and Pydantic AI adapters — belongs in this array. */
+/* Every line here has to be true of the published release. Nothing from the
+   kit's "not built yet" list — guardrails/PII, sandboxing, evals, and the ADK
+   and Pydantic AI adapters — nor anything still unreleased belongs here. */
 const ROTATING_PHRASES = [
   'Author an agent, or a team of agents, in YAML or Python',
   'LangGraph runs the graph. We wire the rest',

@@ -24,6 +24,20 @@ const REPO = 'https://github.com/Agent-Ship/agent-ship'
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-21',
+    title: 'Next release, on main and not yet on PyPI: memory, end-to-end Opik tracing, image input',
+    highlights: [
+      'Short- and long-term memory in the new `agentship-memory` package: `window`, `tokens` or `summarize` keep a long session inside the context window, and a `postgres` (pgvector) or `mem0` store recalls a user\'s facts in a new session, isolated per tenant and user',
+      'One voice call is one trace and one Opik Thread: `ws.session` → `voice.session` → greeting, VAD, ASR, turn and TTS spans, with a barge-in marked cancelled rather than errored',
+      'A text request traces from `http.request` down, sub-agents nest under the tool that dispatched them, and the `x-trace-id` header is the Opik trace id',
+      'Audio reaches a trace as a reference (URI, MIME type, bytes, duration, sha256), or as a playable Opik attachment when you opt in; content capture redacts PHI on root spans',
+      'Agents can see images: upload once with `POST /v1/assets`, reference it in a turn, and a vision model answers about it. Bytes never enter prompts, checkpoints or traces',
+      'A vendor-free `ImageModel` port for image generation, with a `fake/` provider for offline tests',
+    ],
+    type: 'feature',
+    link: `${REPO}/blob/main/docs/CHANGELOG.md`,
+  },
+  {
     date: '2026-10-11',
     version: '0.0.4',
     title: 'Voice turn-taking, and a Studio renderer that survives streaming',

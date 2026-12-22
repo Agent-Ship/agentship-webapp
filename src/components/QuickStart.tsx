@@ -6,15 +6,15 @@ type Setup = 'uv' | 'docker' | 'pip'
 const SETUP_OPTIONS: Setup[] = ['uv', 'docker', 'pip']
 
 const COMMANDS: Record<Setup, string> = {
-  uv: `# 1. Install AgentShip\nuv pip install "agentship[starter]"\n\n# 2. Initialize project\nagentship init my-project\ncd my-project\n\n# 3. Create an agent\nagentship new-agent --engine langgraph --template single triage\n\n# 4. Serve\nagentship serve\n\n# → API at http://localhost:7001\n# → Studio at http://localhost:8123 (langgraph dev)`,
-  docker: `# 1. Clone the backend repo\ngit clone https://github.com/Agent-Ship/agent-ship.git\ncd agent-ship\n\n# 2. Set up (creates .env, builds, starts containers)\nmake docker-setup\nmake docker-up\n\n# → API at http://localhost:7001\n# → Studio at http://localhost:8123`,
-  pip: `# 1. Clone the backend repo\ngit clone https://github.com/Agent-Ship/agent-ship.git\ncd agent-ship\n\n# 2. Install deps\ncp env.example .env   # Add your API keys\n\n# 3. Start\nmake docker-up\n\n# → API at http://localhost:7001\n# → Studio at http://localhost:8123`,
+  uv: `# 1. Install AgentShip\nuv pip install "agentship-sdk[starter]"\n\n# 2. Initialize project\nagentship init my-project\ncd my-project\n\n# 3. Create an agent\nagentship new-agent triage\n\n# 4. Serve\nagentship serve --agents-dir agents\n\n# → API at http://localhost:8000/v1\n# → Studio at http://localhost:8000/studio`,
+  docker: `# 1. Clone the repo\ngit clone https://github.com/Agent-Ship/agent-ship.git\ncd agent-ship\n\n# 2. Add your API keys\ncp .env.example .env\n\n# 3. Build and start (API + PostgreSQL)\nmake docker-build\nmake docker-up\n\n# → API at http://localhost:8000/v1\n# → Studio at http://localhost:8000/studio`,
+  pip: `# 1. Install AgentShip\npip install "agentship-sdk[starter]"\n\n# 2. Initialize project\nagentship init my-project\ncd my-project\n\n# 3. Create an agent\nagentship new-agent triage\n\n# 4. Serve\nagentship serve --agents-dir agents\n\n# → API at http://localhost:8000/v1\n# → Studio at http://localhost:8000/studio`,
 }
 
 const TIPS: Record<Setup, string> = {
-  uv: 'Requires Python 3.13+. `agentship[starter]` includes core + service + CLI + langgraph + memory + observability + MCP.',
-  docker: 'Hot-reload enabled – edit agents/ and changes auto-reload. Requires Docker Desktop.',
-  pip: 'Requires Python 3.13+. Uses docker-compose for PostgreSQL. Fastest path for first-time setup.',
+  uv: 'Requires Python 3.13+. `agentship-sdk[starter]` is the kernel, the LangGraph engine and the CLI.',
+  docker: 'Requires Docker. Compose starts the API and a PostgreSQL for checkpoints.',
+  pip: 'Requires Python 3.13+. Add `[observability]` for tracing, or install `[all]` for everything.',
 }
 
 function highlightBash(code: string) {
@@ -83,7 +83,7 @@ export function QuickStart() {
           <div className={styles.codeHeader}>
             <span className={styles.codeTitle}>Terminal</span>
           </div>
-          <pre className={styles.code}><code>{highlightBash(command)}<span className={styles.hlSuccess}>✓ API running at http://localhost:7001</span></code></pre>
+          <pre className={styles.code}><code>{highlightBash(command)}<span className={styles.hlSuccess}>✓ API running at http://localhost:8000</span></code></pre>
           <button className={styles.copyBtn} onClick={copy} title="Copy to clipboard">
             {copied ? (
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#5CCFC0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>

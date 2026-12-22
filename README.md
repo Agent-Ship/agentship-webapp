@@ -38,8 +38,9 @@ Three rules the kit is strict about, enforced throughout this codebase:
 ## Copy rules
 
 The brand kit forbids promising what is not built. As of AgentShip 0.0.4, **these are not in the
-tree and must not appear as available**: long-term memory, guardrails/PII, sandboxing, evals, and
-the Pydantic AI and Google ADK engine adapters. Two engines ship: `langgraph` and `echo`.
+tree and must not appear as available**: guardrails/PII, sandboxing, evals, and the Pydantic AI and
+Google ADK engine adapters. Long-term memory, end-to-end Opik tracing and image input are merged to
+`main` but not yet on PyPI, so they are marked "next release" until the next tag. Two engines ship: `langgraph` and `echo`.
 
 Where a page lists a planned capability anyway — the roadmap, the recipe grid — it has to be
 visibly marked as planned, not styled like a shipped one.

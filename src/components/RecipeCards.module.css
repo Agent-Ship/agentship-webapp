@@ -35,6 +35,7 @@
 .planned .cardTitle { color: var(--text-secondary); }
 .planned .consume,
 .planned .build { color: var(--text-muted); font-style: italic; }
+.next .phase { color: var(--brand-teal); }
 .shipped .phase { color: var(--brand-indigo); background: rgba(166, 133, 238, 0.12); }
 
 .cardHeader {

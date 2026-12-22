@@ -7,13 +7,13 @@ import styles from './RecipeCards.module.css'
  * sixteen-phase plan — so Guardrails, Long-term memory, Sandboxing and Evals
  * read exactly like Tools & MCP, which actually ships. The kit forbids
  * promising those four, so they now carry a "planned" marker and are styled
- * back.
+ * back. "next" means merged to main but not yet on PyPI.
  */
 interface Recipe {
   capability: string
   consume: string
   build: string
-  status: 'shipped' | 'planned'
+  status: 'shipped' | 'next' | 'planned'
   icon: JSX.Element
   color: 'teal' | 'purple' | 'blue'
 }
@@ -53,9 +53,9 @@ const RECIPES: Recipe[] = [
   },
   {
     capability: 'Long-term memory',
-    consume: 'not chosen yet',
-    build: 'not built',
-    status: 'planned',
+    consume: 'PostgreSQL + pgvector · Mem0',
+    build: 'LongTermMemory contract, store plugins',
+    status: 'next',
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>,
     color: 'purple',
   },
@@ -117,13 +117,19 @@ const RECIPES: Recipe[] = [
   },
 ]
 
+const STATUS_LABELS: Record<Recipe['status'], string> = {
+  shipped: 'shipped',
+  next: 'next release',
+  planned: 'planned',
+}
+
 function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
     <div className={`${styles.card} ${styles[recipe.color]} ${styles[recipe.status]}`}>
       <div className={styles.cardHeader}>
         <div className={styles.cardIcon}>{recipe.icon}</div>
         <span className={styles.phase}>
-          {recipe.status === 'shipped' ? 'shipped' : 'planned'}
+          {STATUS_LABELS[recipe.status]}
         </span>
       </div>
       <h4 className={styles.cardTitle}>{recipe.capability}</h4>
@@ -149,7 +155,8 @@ export function RecipeCards() {
         <h2 className="section-title">Consume best-of-breed. Build only thin seams.</h2>
         <p className="section-subtitle">
           Every capability maps to an upstream tool we consume and a thin seam we build.
-          The ones marked planned are not in the tree — no tool is chosen and no seam exists yet.
+          The ones marked next release are merged but not yet on PyPI. The ones marked planned are
+          not in the tree — no tool is chosen and no seam exists yet.
         </p>
 
         <div className={styles.grid}>

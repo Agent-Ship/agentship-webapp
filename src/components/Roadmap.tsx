@@ -45,7 +45,23 @@ const PHASES: RoadmapPhase[] = [
     ],
   },
   {
-    phase: 'Next',
+    phase: 'Next release',
+    period: 'Merged to main, not yet on PyPI',
+    status: 'building',
+    milestone: 'Published with the next tagged release',
+    summary:
+      'Merged with tests and a capability page each. Installable from source until the next release is tagged.',
+    items: [
+      { label: 'Short- & long-term memory (agentship-memory)', done: true },
+      { label: 'Postgres + pgvector and Mem0 memory stores', done: true },
+      { label: 'End-to-end Opik tracing for text and voice', done: true },
+      { label: 'Audio as trace references and Opik attachments', done: true },
+      { label: 'Image input for vision models', done: true },
+      { label: 'Image-model port', done: true },
+    ],
+  },
+  {
+    phase: 'After that',
     period: 'No date yet',
     status: 'building',
     milestone: 'Close the gaps the conformance grid already records',
@@ -64,7 +80,6 @@ const PHASES: RoadmapPhase[] = [
     summary:
       'These are not in the tree and are not promised for a release. The engine contract is designed to take a second and third adapter, which is what makes the ADK and Pydantic AI work tractable rather than done.',
     items: [
-      { label: 'Long-term memory' },
       { label: 'Guardrails & PII' },
       { label: 'Sandboxing' },
       { label: 'Evals' },
